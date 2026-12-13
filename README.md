@@ -42,3 +42,9 @@ robots.txt
 ```
 
 مفيش أي إحصائيات أو تقييمات أو أرقام مخترعة، ومفيش صور لأشخاص.
+
+## النشر
+
+- GitHub: `drsayedsoud/hikma-clinic` (فرع `main`)
+- Vercel: مشروع `hikma-clinic` مربوط بالمستودع، وكل push على `main` بينشر نسخة إنتاج تلقائيًا.
+- الرابط الحالي: https://hikma-clinic.vercel.app
