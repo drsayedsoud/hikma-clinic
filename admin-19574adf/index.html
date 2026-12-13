@@ -107,7 +107,7 @@
   function gmsg(t,cls){ var m=$('gateMsg'); m.textContent=t; m.className='msg '+(cls||''); }
 
   post({action:'status'}).then(function(d){
-    if(!d.ok && !d.configured){ $('gate').innerHTML='<p class="msg err">التخزين لسه مش متوصل على الموقع. لازم نفعّل قاعدة البيانات الأول.</p>'; return; }
+    if(!d.ok && !d.configured){ $('gate').innerHTML='<p class="msg">لوحة التحكم هتشتغل أول ما قاعدة البيانات تتفعّل. لسه مش متوصلة، فمفيش حاجة تتعمل هنا دلوقتي — أول ما تشتغل هتلاقي التعليقات المستنية والأرقام.</p>'; return; }
     if(d.initialized===false){ $('initBox').hidden=false; }
     else if(pass){ login(); } else { $('loginBox').hidden=false; }
   });
