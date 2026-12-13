@@ -155,6 +155,16 @@
   /* cases */
   .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .case{margin:0}
+  .cases-list{display:flex;flex-direction:column;gap:20px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .shot.xray{background:#0A0E13;padding:7px;border-color:rgba(255,255,255,.16)}
+  .shot.xray img{border-radius:7px}
+  .shot{
+    position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background:var(--surface-2);
+  }
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .case figcaption{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--ink)}
   .ba{
     position:relative;height:172px;border-radius:12px;overflow:hidden;
     background:linear-gradient(135deg,var(--ba-1) 0%,var(--ba-2) 100%);
@@ -210,8 +220,8 @@
   .doc span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
   .creds{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .cred{
-    font-size:11px;color:var(--ph);border:1px dashed var(--accent-line);
-    border-radius:7px;padding:5px 9px;background:var(--surface-2);
+    font-size:11px;color:var(--ink-soft);border:1px solid var(--accent-line);
+    border-radius:999px;padding:5px 10px;background:var(--surface-2);
   }
   .note{font-size:10.5px;color:var(--muted);margin:10px 0 0}
 
@@ -271,6 +281,7 @@
     .grid{grid-template-columns:repeat(3,1fr)}
     .stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .ba{height:200px}
+    .case{max-width:560px}
     .bar{display:none}
     .top-cta{display:flex}
     .top-cta .btn{height:38px;flex:0 0 auto;padding:0 16px;font-size:12.5px;border-radius:10px}
@@ -402,20 +413,46 @@
   <section id="cases">
     <div class="wrap">
       <div class="sec-head"><h2>الحالات</h2><span class="sec-num">٠٢</span></div>
-      <p class="sec-sub">صور توضيحية للمعاينة فقط — تُستبدل بصور حالات المركز بعد موافقة المريض.</p>
-      <div class="strip">
+      <div class="cases-list">
         <figure class="case">
-          <div class="ba"><span class="ba-tag before">قبل</span><span class="ba-tag after">بعد</span><span class="ba-note">صورة توضيحية</span></div>
-          <p>حالة ٠١<small>[وصف الحالة]</small></p>
+          <div class="pair">
+            <div class="shot">
+              <picture>
+                <source type="image/webp" srcset="assets/cases/case-01-before.webp">
+                <img src="assets/cases/case-01-before.jpg" width="520" height="520" alt="قبل — التركيبات المتحركة — طاقم الأسنان" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag before">قبل</span>
+            </div>
+            <div class="shot">
+              <picture>
+                <source type="image/webp" srcset="assets/cases/case-01-after.webp">
+                <img src="assets/cases/case-01-after.jpg" width="520" height="520" alt="بعد — التركيبات المتحركة — طاقم الأسنان" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-tag after">بعد</span>
+            </div>
+          </div>
+          <figcaption>التركيبات المتحركة — طاقم الأسنان</figcaption>
         </figure>
-        <figure class="case">
-          <div class="ba"><span class="ba-tag before">قبل</span><span class="ba-tag after">بعد</span><span class="ba-note">صورة توضيحية</span></div>
-          <p>حالة ٠٢<small>[وصف الحالة]</small></p>
-        </figure>
-        <figure class="case">
-          <div class="ba"><span class="ba-tag before">قبل</span><span class="ba-tag after">بعد</span><span class="ba-note">صورة توضيحية</span></div>
-          <p>حالة ٠٣<small>[وصف الحالة]</small></p>
-        </figure>
+
+      <figure class="case">
+        <div class="pair">
+          <div class="shot xray">
+            <picture>
+              <source type="image/webp" srcset="assets/cases/case-02-before.webp">
+              <img src="assets/cases/case-02-before.jpg" width="620" height="620" alt="قبل — علاج الجذور بالتقنيات الحديثة" loading="lazy" decoding="async">
+            </picture>
+            <span class="ba-tag before">قبل</span>
+          </div>
+          <div class="shot xray">
+            <picture>
+              <source type="image/webp" srcset="assets/cases/case-02-after.webp">
+              <img src="assets/cases/case-02-after.jpg" width="620" height="620" alt="بعد — علاج الجذور بالتقنيات الحديثة" loading="lazy" decoding="async">
+            </picture>
+            <span class="ba-tag after">بعد</span>
+          </div>
+        </div>
+        <figcaption>علاج الجذور بالتقنيات الحديثة</figcaption>
+      </figure>
       </div>
     </div>
   </section>
