@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم موقع مركز الحكمة</title>
+<style>
+  :root{--bg:#F3FAFB;--surface:#fff;--line:#E4EEF0;--ink:#0E2A33;--ink-soft:#3C5A63;--ph:#8CA3AA;
+    --accent:#0E7C86;--accent-2:#0B6A73;--on-accent:#fff;--accent-soft:#EAF5F6;--danger:#B4232A;--ok:#1C7C4A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-size:15px;line-height:1.7;padding:22px 16px 60px}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 4px}
+  .sub{color:var(--ph);font-size:13px;margin:0 0 18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+  label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+  input[type=password],input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-size:14px;background:#fff}
+  button{border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:14px;font-weight:700;padding:10px 18px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+  button.danger{background:#FDECEC;color:var(--danger);border:1px solid #F3C9C9}
+  button:disabled{opacity:.55;cursor:default}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .tabs{display:flex;gap:8px;margin:0 0 14px}
+  .tabs button{background:transparent;color:var(--ink-soft);border:1px solid var(--line);font-weight:600;padding:8px 16px}
+  .tabs button[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .cmt{border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;background:#fff}
+  .cmt h3{margin:0 0 2px;font-size:13.5px}
+  .cmt .meta{font-size:11.5px;color:var(--ph);margin:0 0 8px}
+  .cmt p{margin:0 0 10px;font-size:14px;white-space:pre-line}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .stat b{display:block;font-size:22px;line-height:1.3}
+  .stat span{font-size:12px;color:var(--ph)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;color:var(--ph);font-weight:600}
+  .msg{font-size:13px;margin:10px 0 0;min-height:18px}
+  .msg.err{color:var(--danger)}.msg.ok{color:var(--ok)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لوحة تحكم موقع مركز الحكمة</h1>
+  <p class="sub">هنا بتوافق على تعليقات الزوار قبل ما تظهر، وبتشوف أرقام الزيارات.</p>
+
+  <div class="card" id="gate">
+    <div id="loginBox" hidden>
+      <label for="pass">كلمة السر</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      <div class="row" style="margin-top:12px"><button id="loginBtn" type="button">دخول</button></div>
+    </div>
+    <div id="initBox" hidden>
+      <label for="pass1">اختار كلمة سر للوحة (٦ حروف أو أرقام على الأقل)</label>
+      <input id="pass1" type="password" autocomplete="new-password" placeholder="كلمة السر">
+      <label for="pass2" style="margin-top:10px">اكتبها تاني</label>
+      <input id="pass2" type="password" autocomplete="new-password" placeholder="تأكيد كلمة السر">
+      <div class="row" style="margin-top:12px"><button id="initBtn" type="button">حفظ وفتح اللوحة</button></div>
+      <p class="sub" style="margin:10px 0 0">أول مرة بس. احفظها في مكان آمن، مش بنقدر نرجّعها.</p>
+    </div>
+    <p class="msg" id="gateMsg"></p>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="tabs">
+      <button id="tabC" type="button" aria-selected="true">التعليقات (<span id="pcount">0</span>)</button>
+      <button id="tabS" type="button" aria-selected="false">الإحصائيات</button>
+      <button id="logout" type="button" class="ghost" style="margin-inline-start:auto">خروج</button>
+    </div>
+
+    <div id="paneC">
+      <div id="pending"></div>
+      <p class="msg" id="cMsg"></p>
+    </div>
+
+    <div id="paneS" hidden>
+      <div class="card">
+        <div class="stats" id="today"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px">آخر ٧ أيام</h3>
+        <div class="stats" id="week"></div>
+        <table id="days"><thead><tr><th>اليوم</th><th>زيارات</th><th>زوار</th><th>متوسط الوقت</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:15px">أكتر حاجة اتفرجوا عليها</h3>
+        <table id="secs"><thead><tr><th>القسم</th><th>مرات المشاهدة</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var API='/api/admin';
+  var SEC={services:'الخدمات',cases:'الحالات',sterile:'التعقيم ومكافحة العدوى',visit:'المواعيد والموقع',doctor:'عن الطبيب',ask:'اسأل الدكتور'};
+  var CASE={c01:'التركيبات المتحركة (١)',c02:'التركيبات المتحركة (٢)',c03:'علاج الجذور',c04:'تركيبات الزركونيا',c05:'القشرة التجميلية',c06:'حشوات الكمبوزت',c07:'الحشوات الضوئية',c08:'قفل الفراغات'};
+  var pass=sessionStorage.getItem('hk-admin')||'';
+  function $(id){return document.getElementById(id);}
+  function post(data){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {ok:false};});}).catch(function(){return {ok:false,offline:true};});
+  }
+  function fmt(ms){ if(!ms) return '—'; var s=Math.round(ms/1000); if(s<60) return s+' ث'; var m=Math.floor(s/60), r=s%60; return m+' د '+(r?r+' ث':''); }
+  function gmsg(t,cls){ var m=$('gateMsg'); m.textContent=t; m.className='msg '+(cls||''); }
+
+  post({action:'status'}).then(function(d){
+    if(!d.ok && !d.configured){ $('gate').innerHTML='<p class="msg err">التخزين لسه مش متوصل على الموقع. لازم نفعّل قاعدة البيانات الأول.</p>'; return; }
+    if(d.initialized===false){ $('initBox').hidden=false; }
+    else if(pass){ login(); } else { $('loginBox').hidden=false; }
+  });
+
+  $('initBtn').onclick=function(){
+    var a=$('pass1').value, b=$('pass2').value;
+    if(a.length<6){ gmsg('كلمة السر قصيرة، ٦ حروف على الأقل.','err'); return; }
+    if(a!==b){ gmsg('الكلمتين مش زي بعض.','err'); return; }
+    post({action:'init',passcode:a}).then(function(d){
+      if(d.ok){ pass=a; sessionStorage.setItem('hk-admin',pass); open(); }
+      else if(d.error==='already'){ gmsg('اللوحة معمولة قبل كده، اكتب كلمة السر.','err'); $('initBox').hidden=true; $('loginBox').hidden=false; }
+      else gmsg('مقدرناش نحفظ، جرّب تاني.','err');
+    });
+  };
+  $('loginBtn').onclick=function(){ pass=$('pass').value; login(); };
+  $('pass').addEventListener('keydown',function(e){ if(e.key==='Enter') login(); });
+  function login(){
+    post({action:'login',passcode:pass}).then(function(d){
+      if(d.ok){ sessionStorage.setItem('hk-admin',pass); open(); }
+      else if(d.error==='locked'){ gmsg('محاولات كتير غلط. استنى ربع ساعة وجرّب تاني.','err'); }
+      else if(d.error==='bad_pass'){ gmsg('كلمة السر غلط.','err'); }
+      else gmsg('حصلت مشكلة، جرّب تاني.','err');
+    });
+  }
+  $('logout').onclick=function(){ sessionStorage.removeItem('hk-admin'); location.reload(); };
+
+  function open(){
+    $('gate').hidden=true; $('panel').hidden=false;
+    loadPending(); loadStats();
+  }
+  $('tabC').onclick=function(){ show('C'); };
+  $('tabS').onclick=function(){ show('S'); };
+  function show(w){
+    $('paneC').hidden = w!=='C'; $('paneS').hidden = w!=='S';
+    $('tabC').setAttribute('aria-selected', w==='C'?'true':'false');
+    $('tabS').setAttribute('aria-selected', w==='S'?'true':'false');
+  }
+
+  function loadPending(){
+    post({action:'pending',passcode:pass}).then(function(d){
+      if(!d.ok){ $('cMsg').textContent='مش قادرين نجيب التعليقات.'; return; }
+      var box=$('pending'); box.innerHTML='';
+      $('pcount').textContent=d.pending.length;
+      if(!d.pending.length){ box.innerHTML='<div class="card"><p class="msg" style="margin:0">مفيش تعليقات مستنية موافقة.</p></div>'; return; }
+      d.pending.forEach(function(c){
+        var el=document.createElement('div'); el.className='cmt';
+        var h=document.createElement('h3'); h.textContent=c.name||'زائر';
+        var meta=document.createElement('p'); meta.className='meta';
+        meta.textContent=(CASE[c.caseId]||c.caseId)+' · '+new Date(c.ts).toLocaleString('ar-EG');
+        var p=document.createElement('p'); p.textContent=c.text;
+        var row=document.createElement('div'); row.className='row';
+        var ok=document.createElement('button'); ok.textContent='موافقة ونشر';
+        var no=document.createElement('button'); no.className='danger'; no.textContent='رفض';
+        ok.onclick=function(){ act('approve',c.id,ok,no); };
+        no.onclick=function(){ act('reject',c.id,ok,no); };
+        row.appendChild(ok); row.appendChild(no);
+        el.appendChild(h); el.appendChild(meta); el.appendChild(p); el.appendChild(row);
+        box.appendChild(el);
+      });
+    });
+  }
+  function act(a,id,b1,b2){
+    b1.disabled=b2.disabled=true;
+    post({action:a,id:id,passcode:pass}).then(function(d){
+      if(d.ok){ $('cMsg').textContent = a==='approve' ? 'اتنشر.' : 'اترفض.'; loadPending(); }
+      else { b1.disabled=b2.disabled=false; $('cMsg').textContent='مقدرناش ننفّذ، جرّب تاني.'; }
+    });
+  }
+
+  function loadStats(){
+    post({action:'stats',days:7,passcode:pass}).then(function(d){
+      if(!d.ok){ return; }
+      var t=d.days[0]||{pv:0,uniq:0,sess:0,dwellMs:0,dwellN:0};
+      $('today').innerHTML=card(t.uniq,'زوار النهاردة')+card(t.pv,'مشاهدات الصفحة')+card(fmt(t.dwellN?t.dwellMs/t.dwellN:0),'متوسط وقت الزيارة');
+      var T=d.totals;
+      $('week').innerHTML=card(T.uniq,'زوار (مجموع الأيام)')+card(T.pv,'مشاهدات')+card(T.sess,'زيارات')+card(fmt(T.dwellN?T.dwellMs/T.dwellN:0),'متوسط الوقت');
+      var tb=$('days').querySelector('tbody'); tb.innerHTML='';
+      d.days.forEach(function(x){
+        var tr=document.createElement('tr');
+        [x.d,x.pv,x.uniq,fmt(x.dwellN?x.dwellMs/x.dwellN:0)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+        tb.appendChild(tr);
+      });
+      var sb=$('secs').querySelector('tbody'); sb.innerHTML='';
+      var keys=Object.keys(T.sec).sort(function(a,b){return T.sec[b]-T.sec[a];});
+      if(!keys.length){ var tr=document.createElement('tr'); var td=document.createElement('td'); td.colSpan=2; td.textContent='لسه مفيش بيانات.'; tr.appendChild(td); sb.appendChild(tr); }
+      keys.forEach(function(k){ var tr=document.createElement('tr'); var a=document.createElement('td'); a.textContent=SEC[k]||k; var b=document.createElement('td'); b.textContent=T.sec[k]; tr.appendChild(a); tr.appendChild(b); sb.appendChild(tr); });
+    });
+  }
+  function card(v,l){ return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'; }
+})();
+</script>
+</body>
+</html>

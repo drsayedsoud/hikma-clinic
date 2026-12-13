@@ -218,6 +218,33 @@
   }
   .case p{margin:9px 2px 0;font-size:11.5px;font-weight:500;color:var(--ink-soft)}
   .case p small{display:block;font-weight:400;font-size:10.5px;margin-top:2px;color:var(--ph)}
+  .csoc{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .csoc-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .csoc-b{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    border-radius:999px;padding:7px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;line-height:1;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .csoc-b svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+  .csoc-b.dis svg{transform:rotate(180deg)}
+  .csoc-b .n{font-variant-numeric:tabular-nums;opacity:.85;min-width:8px;text-align:center}
+  .csoc-b:hover{border-color:var(--accent-line);color:var(--accent)}
+  .csoc-b[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .csoc-form{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .csoc [hidden]{display:none!important}
+  .csoc-form input,.csoc-form textarea{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;line-height:1.6}
+  .csoc-form textarea{resize:vertical;min-height:72px}
+  .csoc-form-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .csoc-send{border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:inherit;font-size:13px;
+    font-weight:700;padding:9px 20px;cursor:pointer}
+  .csoc-send:disabled{opacity:.6;cursor:default}
+  .csoc-note{font-size:11.5px;color:var(--ph)}
+  .csoc-msg{margin:0;font-size:12px;color:var(--accent)}
+  .csoc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .csoc-list:empty{display:none}
+  .csoc-list li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+  .csoc-list b{display:block;font-size:12px;color:var(--ink);margin-bottom:1px}
+  .csoc-list span{font-size:12.5px;color:var(--ink-soft);line-height:1.6;white-space:pre-line}
+
 
   /* hours + location */
   .stack{display:flex;flex-direction:column;gap:10px}
@@ -452,7 +479,7 @@
     <div class="wrap">
       <div class="sec-head"><h2>الحالات</h2><span class="sec-num">٠٢</span></div>
       <div class="cases-list">
-      <figure class="case">
+      <figure class="case" data-case="c01">
         <div class="pair">
           <div class="shot">
             <picture>
@@ -472,7 +499,7 @@
         <figcaption>التركيبات المتحركة (١)</figcaption>
       </figure>
 
-      <figure class="case">
+      <figure class="case" data-case="c02">
         <div class="pair">
           <div class="shot">
             <picture>
@@ -492,7 +519,7 @@
         <figcaption>التركيبات المتحركة (٢)</figcaption>
       </figure>
 
-      <figure class="case">
+      <figure class="case" data-case="c03">
         <div class="pair">
           <div class="shot xray">
             <picture>
@@ -512,7 +539,7 @@
         <figcaption>علاج الجذور بالتقنيات الحديثة</figcaption>
       </figure>
 
-      <figure class="case">
+      <figure class="case" data-case="c04">
         <div class="pair">
           <div class="shot">
             <picture>
@@ -532,7 +559,7 @@
         <figcaption>تركيبات الزركونيا الثابتة</figcaption>
       </figure>
 
-      <figure class="case">
+      <figure class="case" data-case="c05">
         <div class="pair">
           <div class="shot">
             <picture>
@@ -551,7 +578,7 @@
         </div>
         <figcaption>القشرة التجميلية المباشرة</figcaption>
       </figure>
-      <figure class="case">
+      <figure class="case" data-case="c06">
         <div class="pair">
           <div class="shot">
             <picture>
@@ -570,7 +597,7 @@
         </div>
         <figcaption>حشوات الكمبوزت التجميلية</figcaption>
       </figure>
-      <figure class="case">
+      <figure class="case" data-case="c07">
         <div class="pair">
           <div class="shot">
             <picture>
@@ -589,7 +616,7 @@
         </div>
         <figcaption>الحشوات الضوئية</figcaption>
       </figure>
-      <figure class="case">
+      <figure class="case" data-case="c08">
         <div class="pair">
           <div class="shot">
             <picture>
@@ -837,5 +864,6 @@
   });
 })();
 </script>
+  <script src="assets/social.js" defer></script>
 </body>
 </html>
