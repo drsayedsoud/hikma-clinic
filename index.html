@@ -156,6 +156,9 @@
   .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .case{margin:0}
   .cases-list{display:flex;flex-direction:column;gap:20px}
+  .sterile{margin:12px 0 0}
+  .sterile img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+  .sterile figcaption{margin-top:10px;font-size:13px;line-height:1.75;color:var(--ink-soft)}
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .shot.xray{background:#0A0E13;padding:7px;border-color:rgba(255,255,255,.16)}
   .shot.xray img{border-radius:7px}
@@ -555,9 +558,22 @@
     </div>
   </section>
 
+  <section id="sterile">
+    <div class="wrap">
+      <div class="sec-head"><h2>التعقيم ومكافحة العدوى</h2><span class="sec-num">٠٣</span></div>
+      <figure class="sterile">
+        <picture>
+          <source type="image/webp" srcset="assets/sterile.webp">
+          <img src="assets/sterile.jpg" width="760" height="1012" alt="أدوات معقمة مغلفة كل واحدة في كيسها" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>أدوات معقمة ومغلفة لكل مريض، وكل مريض له أدواته المغلقة الخاصة.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="visit">
     <div class="wrap">
-      <div class="sec-head"><h2>المواعيد والموقع</h2><span class="sec-num">٠٣</span></div>
+      <div class="sec-head"><h2>المواعيد والموقع</h2><span class="sec-num">٠٤</span></div>
       <div class="stack" style="margin-top:12px">
         <div class="card">
           <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>مواعيد العمل</h3>
@@ -580,7 +596,7 @@
 
   <section id="doctor">
     <div class="wrap">
-      <div class="sec-head"><h2>عن الطبيب</h2><span class="sec-num">٠٤</span></div>
+      <div class="sec-head"><h2>عن الطبيب</h2><span class="sec-num">٠٥</span></div>
       <div class="card" style="margin-top:12px">
         <div class="doc">
           <div class="ava" aria-hidden="true">د</div>
@@ -600,7 +616,7 @@
 
   <section id="ask">
     <div class="wrap">
-      <div class="sec-head"><h2>اسأل الدكتور</h2><span class="sec-num">٠٥</span></div>
+      <div class="sec-head"><h2>اسأل الدكتور</h2><span class="sec-num">٠٦</span></div>
       <div class="ask-card" style="margin-top:12px">
         <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12.5c0 4-3.8 7-8.5 7-1 0-2-.1-2.9-.4L4 20.5l1.3-3.4A6.6 6.6 0 0 1 3.5 12.5c0-4 3.8-7 8.5-7s8.5 3 8.5 7Z"/><path d="M9.5 11.5h5M12 9v5"/></svg>اكتب سؤالك</h3>
         <p>السؤال بيتبعت على واتساب المركز مباشرة — مفيش أي بيانات بتتخزن على الموقع.</p>
