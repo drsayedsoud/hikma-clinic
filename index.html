@@ -186,7 +186,8 @@
   .row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:12.5px;color:var(--ink-soft)}
   .row:last-child{border-bottom:0;padding-bottom:0}
   .row .lead{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);margin:0 2px}
-  .row .val{color:var(--ph);font-weight:500;font-variant-numeric:tabular-nums;direction:ltr}
+  .row .val.closed{color:#B4442F;font-weight:600}
+    .row .val{color:var(--ph);font-weight:500;font-variant-numeric:tabular-nums;direction:ltr}
   .addr{font-size:12.5px;color:var(--ink-soft);line-height:1.9;margin:6px 0 0}
   .map{
     margin-top:11px;height:92px;border-radius:10px;border:1px solid var(--line);
@@ -281,6 +282,39 @@
     .toast{bottom:28px}
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "مركز الحكمة لطب وجراحة الفم والأسنان",
+  "alternateName": "مركز الحكمة — د. السيد أبو السعود",
+  "url": "https://hikma-clinic.vercel.app/",
+  "image": "https://hikma-clinic.vercel.app/assets/og.png",
+  "telephone": "+201066415005",
+  "employee": {
+    "@type": "Person",
+    "name": "د. السيد أبو السعود",
+    "jobTitle": "طبيب أسنان"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "أولاد صقر — أعلى التوحيد والنور",
+    "addressLocality": "أولاد صقر",
+    "addressRegion": "الشرقية",
+    "addressCountry": "EG"
+  },
+  "areaServed": "أولاد صقر، الشرقية",
+  "openingHours": ["Sa-Th 12:00-20:00"],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+      "opens": "12:00",
+      "closes": "20:00"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -391,8 +425,8 @@
       <div class="stack" style="margin-top:12px">
         <div class="card">
           <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>مواعيد العمل</h3>
-          <div class="row"><span>السبت — الخميس</span><i class="lead"></i><span class="val">٠٠:٠٠ — ٠٠:٠٠</span></div>
-          <div class="row"><span>الجمعة</span><i class="lead"></i><span class="val">٠٠:٠٠ — ٠٠:٠٠</span></div>
+          <div class="row"><span>كل يوم</span><i class="lead"></i><span class="val">١٢:٠٠ ظهرًا — ٨:٠٠ مساءً</span></div>
+          <div class="row"><span>الجمعة</span><i class="lead"></i><span class="val closed">مغلق</span></div>
           <div class="row"><span>هاتف / واتساب</span><i class="lead"></i><span class="val" data-phone-text>٠١٠٦٦٤١٥٠٠٥</span></div>
         </div>
         <div class="card">
