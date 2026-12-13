@@ -85,7 +85,7 @@
         <table id="days"><thead><tr><th>اليوم</th><th>زيارات</th><th>زوار</th><th>متوسط الوقت</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 6px;font-size:15px">أكتر حاجة اتفرجوا عليها</h3>
+        <h3 style="margin:0 0 6px;font-size:15px">أكثر الأقسام مشاهدة</h3>
         <table id="secs"><thead><tr><th>القسم</th><th>مرات المشاهدة</th></tr></thead><tbody></tbody></table>
       </div>
     </div>
@@ -102,7 +102,8 @@
     return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return {ok:false};});}).catch(function(){return {ok:false,offline:true};});
   }
-  function fmt(ms){ if(!ms) return '—'; var s=Math.round(ms/1000); if(s<60) return s+' ث'; var m=Math.floor(s/60), r=s%60; return m+' د '+(r?r+' ث':''); }
+  function ar(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}); }
+  function fmt(ms){ if(!ms) return '—'; var s=Math.round(ms/1000); if(s<60) return ar(s)+' ث'; var m=Math.floor(s/60), r=s%60; return ar(m)+' د '+(r?ar(r)+' ث':''); }
   function gmsg(t,cls){ var m=$('gateMsg'); m.textContent=t; m.className='msg '+(cls||''); }
 
   post({action:'status'}).then(function(d){
@@ -149,7 +150,7 @@
     post({action:'pending',passcode:pass}).then(function(d){
       if(!d.ok){ $('cMsg').textContent='مش قادرين نجيب التعليقات.'; return; }
       var box=$('pending'); box.innerHTML='';
-      $('pcount').textContent=d.pending.length;
+      $('pcount').textContent=ar(d.pending.length);
       if(!d.pending.length){ box.innerHTML='<div class="card"><p class="msg" style="margin:0">مفيش تعليقات مستنية موافقة.</p></div>'; return; }
       d.pending.forEach(function(c){
         var el=document.createElement('div'); el.className='cmt';
@@ -186,16 +187,16 @@
       var tb=$('days').querySelector('tbody'); tb.innerHTML='';
       d.days.forEach(function(x){
         var tr=document.createElement('tr');
-        [x.d,x.pv,x.uniq,fmt(x.dwellN?x.dwellMs/x.dwellN:0)].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+        [x.d,x.pv,x.uniq,fmt(x.dwellN?x.dwellMs/x.dwellN:0)].forEach(function(v){var td=document.createElement('td');td.textContent=(typeof v==='number'?ar(v):ar(v));tr.appendChild(td);});
         tb.appendChild(tr);
       });
       var sb=$('secs').querySelector('tbody'); sb.innerHTML='';
       var keys=Object.keys(T.sec).sort(function(a,b){return T.sec[b]-T.sec[a];});
       if(!keys.length){ var tr=document.createElement('tr'); var td=document.createElement('td'); td.colSpan=2; td.textContent='لسه مفيش بيانات.'; tr.appendChild(td); sb.appendChild(tr); }
-      keys.forEach(function(k){ var tr=document.createElement('tr'); var a=document.createElement('td'); a.textContent=SEC[k]||k; var b=document.createElement('td'); b.textContent=T.sec[k]; tr.appendChild(a); tr.appendChild(b); sb.appendChild(tr); });
+      keys.forEach(function(k){ var tr=document.createElement('tr'); var a=document.createElement('td'); a.textContent=SEC[k]||k; var b=document.createElement('td'); b.textContent=ar(T.sec[k]); tr.appendChild(a); tr.appendChild(b); sb.appendChild(tr); });
     });
   }
-  function card(v,l){ return '<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>'; }
+  function card(v,l){ return '<div class="stat"><b>'+(typeof v==='number'?ar(v):v)+'</b><span>'+l+'</span></div>'; }
 })();
 </script>
 </body>

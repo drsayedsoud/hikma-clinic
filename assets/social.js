@@ -71,6 +71,8 @@
   /* ---------- likes / comments ---------- */
   var THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.6v9.4H4.6A1.6 1.6 0 0 1 3 18.4v-6.2a1.6 1.6 0 0 1 1.6-1.6H7Zm0 0 4.1-7.1c.3-.5.9-.8 1.5-.8h.5c1 0 1.8 1 1.6 2l-.6 3h4.5c1.4 0 2.4 1.3 2 2.6l-1.6 6.2c-.2.9-1 1.5-1.9 1.5H7"/></svg>';
 
+  function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+
   function el(html) {
     var d = document.createElement('div');
     d.innerHTML = html.trim();
@@ -83,9 +85,9 @@
 
     var box = el('<div class="csoc">' +
       '<div class="csoc-acts">' +
-      '<button class="csoc-b like" type="button" data-vote="like" aria-pressed="false" aria-label="أعجبني">' + THUMB + '<span class="n">' + (data.likes || 0) + '</span></button>' +
-      '<button class="csoc-b dis" type="button" data-vote="dislike" aria-pressed="false" aria-label="لم يعجبني">' + THUMB + '<span class="n">' + (data.dislikes || 0) + '</span></button>' +
-      '<button class="csoc-b cmt" type="button" data-toggle>تعليق<span class="n">' + (data.comments ? data.comments.length : 0) + '</span></button>' +
+      '<button class="csoc-b like" type="button" data-vote="like" aria-pressed="false" aria-label="أعجبني">' + THUMB + '<span class="n">' + ar(data.likes || 0) + '</span></button>' +
+      '<button class="csoc-b dis" type="button" data-vote="dislike" aria-pressed="false" aria-label="لم يعجبني">' + THUMB + '<span class="n">' + ar(data.dislikes || 0) + '</span></button>' +
+      '<button class="csoc-b cmt" type="button" data-toggle>تعليقات<span class="n">' + ar(data.comments ? data.comments.length : 0) + '</span></button>' +
       '</div>' +
       '<form class="csoc-form" hidden>' +
       '<input name="name" maxlength="40" placeholder="اسمك (اختياري)" autocomplete="name">' +
@@ -107,8 +109,8 @@
       myVote = v;
       like.setAttribute('aria-pressed', v === 'like' ? 'true' : 'false');
       dis.setAttribute('aria-pressed', v === 'dislike' ? 'true' : 'false');
-      if (typeof l === 'number') like.querySelector('.n').textContent = l;
-      if (typeof d === 'number') dis.querySelector('.n').textContent = d;
+      if (typeof l === 'number') like.querySelector('.n').textContent = ar(l);
+      if (typeof d === 'number') dis.querySelector('.n').textContent = ar(d);
     }
     paint(myVote, data.likes || 0, data.dislikes || 0);
 
