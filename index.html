@@ -156,6 +156,8 @@
   .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .case{margin:0}
   .cases-list{display:flex;flex-direction:column;gap:20px}
+  .rooms{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}
+  .rooms img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
   .sterile,.photo-fig{margin:12px 0 0}
   .sterile img,.photo-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
   .sterile+.sterile,.photo-fig+.photo-fig{margin-top:20px}
@@ -589,12 +591,16 @@
   <section id="visit">
     <div class="wrap">
       <div class="sec-head"><h2>المواعيد والموقع</h2><span class="sec-num">٠٤</span></div>
-      <figure class="photo-fig" style="margin:0 0 14px">
+      <div class="rooms">
         <picture>
           <source type="image/webp" srcset="assets/clinic-room.webp">
           <img src="assets/clinic-room.jpg" width="980" height="958" alt="غرفة العلاج: كرسي الأسنان ووحدة العلاج وجدارية العيادة" loading="lazy" decoding="async">
         </picture>
-      </figure>
+        <picture>
+          <source type="image/webp" srcset="assets/clinic-room-2.webp">
+          <img src="assets/clinic-room-2.jpg" width="980" height="958" alt="كرسي الأسنان ووحدة العلاج في غرفة أخرى" loading="lazy" decoding="async">
+        </picture>
+      </div>
       <div class="stack" style="margin-top:12px">
         <div class="card">
           <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>مواعيد العمل</h3>
