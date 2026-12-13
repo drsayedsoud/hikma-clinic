@@ -264,6 +264,9 @@
     background:var(--accent);color:#fff;border:1px solid transparent;
   }
   .map .ico{width:18px;height:18px;color:#fff}
+  .map.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent-line)}
+  .map.ghost .ico{color:var(--accent)}
+  .map.ghost:hover{background:var(--accent-soft);border-color:var(--accent)}
 
   /* doctor */
   .doc{display:flex;align-items:center;gap:13px}
@@ -336,6 +339,7 @@
     h1{font-size:38px}
     .grid{grid-template-columns:repeat(3,1fr)}
     .stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .card.wide{grid-column:1/-1}
     .ba{height:200px}
     .case{max-width:560px}
     .bar{display:none}
@@ -705,10 +709,10 @@
             <span>افتح الموقع على الخريطة</span>
           </a>
         </div>
-        <div class="card" style="grid-column:1/-1">
+        <div class="card wide" id="reviewCard">
           <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg>رأيك يهمنا</h3>
-          <p class="addr">بعد زيارتك، قيّم المركز على جوجل ماب — دقيقة من وقتك بتساعد غيرك يختار صح.</p>
-          <a class="map" href="https://search.google.com/local/writereview?placeid=ChIJOeXI0TBBNQMRYNOKLoICkSU" target="_blank" rel="noopener">
+          <p class="addr">بعد زيارتك، لو حابب تقيّمنا على جوجل ماب — دقيقة من وقتك بتساعد غيرك يختار صح.</p>
+          <a class="map ghost" id="reviewBtn" href="https://search.google.com/local/writereview?placeid=ChIJOeXI0TBBNQMRYNOKLoICkSU" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg>
             <span>قيّمنا على جوجل ماب</span>
           </a>
