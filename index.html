@@ -158,10 +158,10 @@
   .cases-list{display:flex;flex-direction:column;gap:20px}
   .rooms{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}
   .rooms picture{display:block;min-width:0}
-  .rooms.contain img{object-fit:contain;background:var(--surface-2)}
   .rooms img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
   .sterile,.photo-fig{margin:12px 0 0}
   .sterile img,.photo-fig img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+  .photo-fig picture+picture img{margin-top:9px}
   .sterile+.sterile,.photo-fig+.photo-fig{margin-top:20px}
   .sterile figcaption,.photo-fig figcaption{margin-top:10px;font-size:13px;line-height:1.75;color:var(--ink-soft)}
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -588,16 +588,14 @@
         <figcaption>الأشعة ديجيتال، فالصورة بتظهر في ثانية وبجرعة إشعاع أقل بكتير من الفيلم القديم.</figcaption>
       </figure>
       <figure class="photo-fig" style="margin:20px 0 0">
-        <div class="rooms contain" style="margin:0">
-          <picture>
-            <source type="image/webp" srcset="assets/waste-bags.webp">
-            <img src="assets/waste-bags.jpg" width="1100" height="500" alt="صندوق الأدوات الحادة والكيس الأحمر وسلة النفايات" loading="lazy" decoding="async">
-          </picture>
-          <picture>
-            <source type="image/webp" srcset="assets/sharps-box.webp">
-            <img src="assets/sharps-box.jpg" width="760" height="1140" alt="صندوق التخلص الآمن من الأدوات الحادة" loading="lazy" decoding="async">
-          </picture>
-        </div>
+        <picture>
+          <source type="image/webp" srcset="assets/waste-bags.webp">
+          <img src="assets/waste-bags.jpg" width="1100" height="490" alt="صندوق الأدوات الحادة والكيس الأحمر وسلة النفايات" loading="lazy" decoding="async">
+        </picture>
+        <picture>
+          <source type="image/webp" srcset="assets/sharps-box.webp">
+          <img src="assets/sharps-box.jpg" width="700" height="970" alt="صندوق التخلص الآمن من الأدوات الحادة" loading="lazy" decoding="async">
+        </picture>
         <figcaption>الأدوات الحادة بتتخلص في صندوق مخصص آمن، والنفايات الخطرة في كيس منفصل، وده حسب المعايير المتبعة.</figcaption>
       </figure>
     </div>
