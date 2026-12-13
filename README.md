@@ -51,3 +51,11 @@ robots.txt
 - GitHub: `drsayedsoud/hikma-clinic` (فرع `main`)
 - Vercel: مشروع `hikma-clinic` مربوط بالمستودع، وكل push على `main` بينشر نسخة إنتاج تلقائيًا.
 - الرابط الحالي: https://hikma-clinic.vercel.app
+
+## Photo credits / licences
+
+- Cover photo: "Blue and White Dental Chair" by Pavel Danilyuk, Pexels photo 6809634
+  https://www.pexels.com/photo/blue-and-white-dental-chair-6809634/
+  Pexels licence: free for commercial use, no attribution required, modification allowed.
+  https://www.pexels.com/license/
+  Cropped and resized only (cover-phone 820x1344, cover-wide 1600x756).
