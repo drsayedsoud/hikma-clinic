@@ -393,14 +393,14 @@
           <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>مواعيد العمل</h3>
           <div class="row"><span>السبت — الخميس</span><i class="lead"></i><span class="val">٠٠:٠٠ — ٠٠:٠٠</span></div>
           <div class="row"><span>الجمعة</span><i class="lead"></i><span class="val">٠٠:٠٠ — ٠٠:٠٠</span></div>
-          <div class="row"><span>هاتف / واتساب</span><i class="lead"></i><span class="val" data-phone-text>٠١xxxxxxxxx</span></div>
+          <div class="row"><span>هاتف / واتساب</span><i class="lead"></i><span class="val" data-phone-text>٠١٠٦٦٤١٥٠٠٥</span></div>
         </div>
         <div class="card">
           <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.4"/></svg>العنوان</h3>
-          <p class="addr"><span class="ph">[العنوان بالتفصيل — اسم الشارع ورقم العقار]</span><br>الشرقية، مصر</p>
-          <a class="map" data-map href="#" aria-disabled="true">
+          <p class="addr">أولاد صقر — أعلى التوحيد والنور<br>الشرقية، مصر</p>
+          <a class="map" data-map href="https://www.google.com/maps/search/?api=1&amp;query=%D8%A3%D9%88%D9%84%D8%A7%D8%AF%20%D8%B5%D9%82%D8%B1%20%D8%A3%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D9%8A%D8%AF%20%D9%88%D8%A7%D9%84%D9%86%D9%88%D8%B1" target="_blank" rel="noopener">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.6 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10.4" r="2.4"/></svg>
-            <span>[خريطة الموقع — يُضاف الرابط]</span>
+            <span>شوف المكان على خرائط جوجل</span>
           </a>
         </div>
       </div>
@@ -450,8 +450,8 @@
   <footer>
     <div class="wrap">
       <b>مركز الحكمة لطب وجراحة الفم والأسنان</b>
-      <span>د. السيد أبو السعود — الشرقية، مصر</span>
-      <span>هاتف / واتساب: <span data-phone-text>٠١xxxxxxxxx</span></span>
+      <span>د. السيد أبو السعود — أولاد صقر، الشرقية</span>
+      <span>هاتف / واتساب: <span data-phone-text>٠١٠٦٦٤١٥٠٠٥</span></span>
       <div class="fine">© ٢٠٢٦ مركز الحكمة</div>
     </div>
   </footer>
@@ -479,9 +479,9 @@
      mapUrl:    رابط المكان على خرائط جوجل
   ─────────────────────────────────────────────────────────────── */
   var CLINIC = {
-    phoneE164: "",
-    whatsapp: "",
-    mapUrl: ""
+    phoneE164: "+201066415005",
+    whatsapp: "201066415005",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%88%D9%84%D8%A7%D8%AF%20%D8%B5%D9%82%D8%B1%20%D8%A3%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%AA%D9%88%D8%AD%D9%8A%D8%AF%20%D9%88%D8%A7%D9%84%D9%86%D9%88%D8%B1"
   };
 
   var PHONE_PLACEHOLDER = "٠١xxxxxxxxx";
@@ -513,6 +513,10 @@
   });
   syncThemeBtn();
 
+  function toArabicDigits(str) {
+    return str.replace(/[0-9]/g, function (n) { return '٠١٢٣٤٥٦٧٨٩'[+n]; });
+  }
+
   /* ── contact actions ── */
   var callLinks = document.querySelectorAll('[data-call]');
   var waLinks = document.querySelectorAll('[data-wa]');
@@ -521,7 +525,7 @@
   if (CLINIC.phoneE164) {
     callLinks.forEach(function (a) { a.href = 'tel:' + CLINIC.phoneE164; });
     document.querySelectorAll('[data-phone-text]').forEach(function (el) {
-      el.textContent = CLINIC.phoneE164.replace(/^\+?20/, '0').replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
+      el.textContent = toArabicDigits(CLINIC.phoneE164.replace(/^\+?20/, '0').replace(/\D/g, ''));
     });
   }
   if (CLINIC.whatsapp) {
