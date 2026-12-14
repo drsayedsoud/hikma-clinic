@@ -59,3 +59,15 @@ robots.txt
   Pexels licence: free for commercial use, no attribution required, modification allowed.
   https://www.pexels.com/license/
   Cropped and resized only (cover-phone 820x1344, cover-wide 1600x756).
+
+## Likes, comments and analytics
+
+Everything lives in `/api` and needs one Upstash Redis database (Vercel marketplace, "Upstash" -> Redis).
+The code reads `KV_REST_API_URL` + `KV_REST_API_TOKEN`, or `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`.
+
+- While those variables are missing the site hides the whole block: `/api/social` answers `{configured:false}` and nothing is written. No error, no empty buttons.
+- After the database is connected, **redeploy** so the variables exist in the build. The like/dislike buttons and the comment box then appear under all 8 cases, and the console starts working.
+- Console: `/admin-19574adf/` (unlisted, `noindex`). First visit sets the passcode; after that it lists comments waiting for approval, with approve/reject, plus visitors, page views, average time and section views. 8 wrong passcodes lock it for 15 minutes.
+- A comment is stored in `hk:pend` and only moves to `hk:ok:<case>` after approval. Likes are hashes `hk:like:<case>` / `hk:dis:<case>` keyed by a browser id.
+- Analytics keys are per day (`hk:pv:`, `hk:uniq:`, `hk:sess:`, `hk:dwell:`, `hk:sec:`) with a 90 day TTL.
+- Local check without a database: `node /downloads/qa/devserver.js` serves the site with an in-memory stand-in, and `node /downloads/qa/test-social.js` walks like -> comment -> approve -> reload.
